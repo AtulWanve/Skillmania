@@ -15,10 +15,10 @@ Skillmania keeps canonical versions of each skill in a single repository. Each s
 
 ## Repository layout
 
-- `registry/`: Canonical skill sources. Each skill has its own folder containing `skill.md` (the core instructions) and `meta.yaml` (metadata, triggers, and deployment targets).
+- `registry/`: Canonical skill sources. Each skill has its own folder containing `skill.md` (the core instructions), `meta.yaml` (metadata, triggers, and deployment targets), and optional `references/` and `scripts/` directories.
 - `harnesses/`: Target tool specifications. Documents format requirements and installation paths for tools like Claude Code and OpenCode.
 - `docs/`: Guides for skill authoring, evaluating whether to keep or retire skills, and milestone records.
-- `scripts/`: Validation and sync scripts, including `validate_registry.py`.
+- `scripts/`: Registry validation, helper tests, and skill deployment, including `validate_registry.py` and `deploy_skill.py`.
 - `audit/`: Health check tooling to detect outdated skills, missing triggers, or overlap with built-in assistant features.
 - `.github/`: Issue templates, pull request templates, and CI workflows.
 
@@ -35,6 +35,10 @@ bandit -c pyproject.toml -r .
 
 # Validate registry structure and skill metadata
 python scripts/validate_registry.py
+
+# Test bundled skill helpers and deployment
+python scripts/test_deploy_skill.py
+python registry/project-architecture/test_analyze_python.py
 ```
 
 The GitHub Actions CI workflow runs these checks on every push and pull request to the `main` branch.
@@ -44,4 +48,6 @@ The GitHub Actions CI workflow runs these checks on every push and pull request 
 1. Create a directory in `registry/<skill-name>/`.
 2. Add `skill.md` containing the prompt instructions.
 3. Add `meta.yaml` defining `name`, `description`, `status` (`active` or `archived`), and target harnesses (for example, `targets: [claude-code]`).
-4. Run `python scripts/validate_registry.py` to confirm the folder passes schema and context checks.
+4. If the skill needs repeatable executable checks, add them under `scripts/`. Helpers should be read-only by default and must not run target-project code.
+5. Run `python scripts/validate_registry.py` and the skill's focused tests.
+6. Deploy with `python scripts/deploy_skill.py --skill <skill-name>`; Antigravity targets also require `--antigravity-hash <provider-hash>`. Add `--check` to report missing, changed, or extra managed files without writing; deployment does not delete installed files.

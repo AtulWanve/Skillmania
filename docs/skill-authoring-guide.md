@@ -133,14 +133,18 @@ The body supports full Markdown. Use headers, lists, tables, and code blocks to 
 
 ### `references/` Subfolder
 
-Additional markdown files loaded into context alongside SKILL.md. Use for:
+Supporting markdown files loaded on demand alongside `SKILL.md`. Use them for:
 
 - Large reference tables (color palettes, API endpoint lists)
-- Checklists that would bloat the main SKILL.md
+- Checklists that would bloat the main `SKILL.md`
 - Domain knowledge documents (style guides, conventions)
 - Examples and templates
 
-Each file in `references/` is loaded as additional context. Keep individual files focused - one topic per file.
+Split `references/` by what the task needs to accomplish, and keep each file self-contained with no cross-file dependencies. For skills with multiple reference files, add a compact `Load When` routing table in `SKILL.md` so the model loads only what the task needs:
+
+| File | Load When |
+|------|-----------|
+| `references/<topic>.md` | <condition or task phase> |
 
 ---
 
@@ -210,6 +214,7 @@ Skills rot. Audit them quarterly. Signals that a skill needs retirement or rewri
 - **Clear triggers.** Specific keywords that match the intended use case and nothing else.
 - **Actionable instructions.** "When you see X, output Y in format Z." Not "try to be good at X."
 - **Includes what to avoid.** Negative instructions ("Do NOT...") are as important as positive ones. They prevent the model from falling back to default behaviors that conflict with the skill's purpose.
+- **Teaches by contrast and explains why.** Pair weak vs. strong examples for subtle judgment calls, and state why a non-obvious rule exists so the model applies it accurately.
 - **Self-contained.** A reader (human or model) can understand the skill without external context.
 
 ### Bad Skills

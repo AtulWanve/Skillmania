@@ -5,7 +5,7 @@ description: Review the session for real, recurring repo problems, while ignorin
 
 # Session Retrospective
 
-Review the session to see if the agent ran into real roadblocks caused by missing project rules. Most sessions do not need any changes to `CLAUDE.md`. Only recommend a rule if it solves a real, recurring issue specific to this project.
+Review the session to see if the agent ran into real roadblocks caused by missing project rules. Most sessions do not need any changes to `CLAUDE.md` or `AGENTS.md`. Only recommend a rule if it solves a real, recurring issue specific to this project.
 
 ## Tone & Communication
 
@@ -23,7 +23,7 @@ Look through the chat history specifically for:
 3. **Repeated corrections**: Did the user have to correct the agent multiple times about the same repo convention or project rule?
 4. **Wrong assumptions**: Did the agent make guesses about system architecture that had to be unwound later?
 
-## What NEVER Goes into CLAUDE.md
+## What NEVER Goes into CLAUDE.md or AGENTS.md
 
 Skip these completely:
 1. **Conversational timing or manners**: Things like "explain before editing", "pause for approval", or "ask before starting". These are prompt preferences, not project rules.
@@ -46,7 +46,7 @@ If an issue actually qualifies, put it in the most specific place possible:
 - **Prompt advice**: Suggest how the user can phrase the prompt more clearly (do not write to files).
 - **Harness / Tool settings**: CLI flags, permissions, or settings (goes to settings, not project documentation).
 - **Subfolder CONTEXT.md**: Rules or entry points that only apply to a specific subfolder.
-- **Root CLAUDE.md**: Reserved only for project-wide build/test commands, architecture rules, or core project constraints.
+- **Root CLAUDE.md / AGENTS.md**: Reserved only for project-wide build/test commands, architecture rules, or core project constraints. When updating `CLAUDE.md` (project-level or global), always mirror the exact same change to `AGENTS.md` so both files stay identical.
 
 ## Output Format
 
@@ -67,7 +67,7 @@ Everything looks good. No recurring project traps or missing repository rules fo
 ```markdown
 ### Retrospective: Recommended Update
 
-- **Target File**: [Path to CLAUDE.md or specific folder CONTEXT.md]
+- **Target File**: [Path to CLAUDE.md (plus mirrored AGENTS.md) or specific folder CONTEXT.md]
 - **Section**: [Heading where it belongs]
 - **What kept failing**: [Plain English description of the repeating issue and wasted turns]
 - **Suggested Rule**: [One clear, simple instruction with no em dashes or corporate jargon]

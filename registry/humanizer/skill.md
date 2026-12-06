@@ -191,7 +191,7 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 
 ### 8. Dashes as the universal connector
 
-**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–) unless the writer's sample uses them; then match the sample's rate. Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside code blocks, inline code, commands, paths, and URLs alone.
+**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–) unless the writer's sample uses them; then match the sample's rate. Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside quotations, code blocks, inline code, commands, paths, and URLs alone; a quotation keeps its exact punctuation, and the rule covers the writer's own prose.
 
 **Problem:** A dash lets the writer skip choosing how two clauses relate, so a model reaches for it everywhere. Many editors and journalists also use dashes, so one dash is *weak alone*; a text full of them is not.
 
@@ -324,7 +324,7 @@ The fact underneath is usually sound. Keep it and remove the dressing.
 > Researchers and conservationists study the Haolai River, often called the narrowest river in the world: it averages about 15 centimeters wide.
 
 **Before (prestige list):**
-> Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
+> Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. In a 2024 New York Times interview, she argued that AI regulation should focus on outcomes rather than methods. She maintains an active social media presence with over 500,000 followers.
 
 **After:**
 > In a 2024 New York Times interview, she argued that AI regulation should focus on outcomes rather than methods.
@@ -365,7 +365,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 ### 20. Decorative headings
 
-**Problem:** Headings capitalize every main word, and headings or list items carry emojis or arrows (→) as decoration. A horizontal rule sits between every section, or the document opens with a top-level heading that repeats its own title. A heading written for effect ("The decision, on one screen") should name what the section holds ("How the six options compare"). Use sentence case, remove the decoration and the rules, and let the title stand once.
+**Problem:** Headings capitalize every main word, and headings or list items carry emojis or arrows (→) as decoration. A horizontal rule sits between every section, or the document opens with a top-level heading that repeats its own title. A heading written for effect ("The decision, on one screen") should name what the section holds ("How the six options compare"). Use sentence case, remove the decoration and the rules, and let the title stand once. In file mode, leave a heading alone when a link points to its anchor, or keep that anchor in place if you rename the heading; apply the case and decoration rules to the headings nothing links to.
 
 **Before:**
 > ## Strategic Negotiations And Global Partnerships
@@ -466,7 +466,7 @@ A model writes for a reader who shares no context, because that fits the widest 
 
 **Watch for:** a short reply that restates the problem, walks through the diagnosis, and lays out the evidence before it reaches the decision; a query, command, or set of numbers included to prove a plan will work; background the other person wrote or already agreed to; the answer itself sitting in the last line.
 
-**Problem:** In a reply the reader already has the context, so rebuilding it adds nothing and buries the point. Lead with the decision and keep only the reasoning that would change whether the reader agrees: usually one fact they lack and any link they need to act. The diagnosis and the proof that a plan will work belong in the ticket or document that follows; a reviewer raising a topic is not a request for the full write-up. Each sentence can read fine on its own, so this survives sentence-level cleanup.
+**Problem:** In a reply the reader already has the context, so rebuilding it adds nothing and buries the point. Lead with the decision, then keep the concrete findings and the reasoning the reader needs to agree or to act, which is usually one fact they lack and any link they need. Cut only the context that does not change the reader's decision or next step. The full walkthrough and the proof that a plan will work belong in the ticket or document that follows; a reviewer raising a topic is not a request for the full write-up. Each sentence can read fine on its own, so this survives sentence-level cleanup.
 
 **Before:**
 > Yeah, you're right, this works around the issue rather than fixing it. The real fix is in `MergeService`: when we move a child under a new parent, it should update `pipeline_id` along with `parent_id`. We can backfill the bad rows from the audit log with `Change.where(field: "pipeline_id", source: "merge")`. I checked QA: 123 past merges, only 6 rows wrong now, so the cleanup is small.

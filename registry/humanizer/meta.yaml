@@ -5,5 +5,7 @@ created: 2026-11-11
 last_audited: 2026-11-11
 targets:
   - claude-code
+  - antigravity
+  - agents-global
 triggers: "humanize, rewrite, polish prose, remove ai tells, de-jargonize"
 notes: "Eliminates synthetic AI writing patterns, corporate buzzwords, and structural staging"

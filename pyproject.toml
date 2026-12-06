@@ -1,0 +1,35 @@
+[project]
+name = "skillmania"
+version = "0.1.0"
+description = "Central hub for managing, authoring, auditing, and distributing AI coding skills"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [
+    "comment",
+    "BMAD-METHOD",
+    "Interpretable-Context-Methodology",
+    "OpenSpec",
+    "andrej-karpathy-skills",
+    "claude-code-continuous-learning-skill",
+    "spec-kit",
+    "superpowers",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = []
+
+[tool.bandit]
+exclude_dirs = [
+    "comment",
+    "BMAD-METHOD",
+    "Interpretable-Context-Methodology",
+    "OpenSpec",
+    "andrej-karpathy-skills",
+    "claude-code-continuous-learning-skill",
+    "spec-kit",
+    "superpowers",
+]

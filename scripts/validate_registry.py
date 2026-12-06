@@ -9,6 +9,7 @@ Validates that:
 from __future__ import annotations
 
 import ast
+import os
 import re
 import sys
 from pathlib import Path
@@ -66,10 +67,30 @@ def _strip_fenced_code_blocks(text: str) -> str:
     return "\n".join(kept)
 
 
+def _exact_case_exists(candidate: Path, skill_root: Path) -> bool:
+    """Return True if candidate exists under skill_root with exact filename casing."""
+    if not candidate.exists():
+        return False
+    norm = Path(os.path.normpath(candidate))
+    if not norm.is_relative_to(skill_root):
+        return False
+    cur = skill_root
+    for part in norm.relative_to(skill_root).parts:
+        try:
+            names = {child.name for child in cur.iterdir()}
+        except OSError:
+            return False
+        if part not in names:
+            return False
+        cur = cur / part
+    return True
+
+
 def validate_skill_links(skill_dir: Path, doc: Path, doc_text: str, errors: list[str]) -> None:
     """Verify relative markdown links and internal skill paths resolve inside skill_dir."""
     skill_name = skill_dir.name
     skill_root = skill_dir.resolve()
+    doc_dir = doc.resolve().parent
     rel_doc = doc.relative_to(skill_dir)
     cleaned = _strip_fenced_code_blocks(doc_text)
 
@@ -79,7 +100,7 @@ def validate_skill_links(skill_dir: Path, doc: Path, doc_text: str, errors: list
             continue
         if "<" in target or ">" in target:
             continue
-        candidate = doc.parent / target
+        candidate = doc_dir / target
         try:
             resolved = candidate.resolve()
         except OSError as exc:
@@ -90,7 +111,7 @@ def validate_skill_links(skill_dir: Path, doc: Path, doc_text: str, errors: list
                 f"[{skill_name}] {rel_doc} link {raw_target!r} escapes skill directory."
             )
             continue
-        if not resolved.exists():
+        if not resolved.exists() or not _exact_case_exists(candidate, skill_root):
             errors.append(
                 f"[{skill_name}] {rel_doc} links to missing file {raw_target!r}."
             )
@@ -98,8 +119,12 @@ def validate_skill_links(skill_dir: Path, doc: Path, doc_text: str, errors: list
     for ref in BACKTICK_SKILL_PATH_RE.findall(cleaned):
         if "*" in ref or "<" in ref or ">" in ref or ref.endswith("/"):
             continue
-        candidate = skill_dir / ref
-        if not candidate.resolve().is_relative_to(skill_root) or not candidate.exists():
+        candidate = skill_root / ref
+        if (
+            not candidate.resolve().is_relative_to(skill_root)
+            or not candidate.exists()
+            or not _exact_case_exists(candidate, skill_root)
+        ):
             errors.append(
                 f"[{skill_name}] {rel_doc} references missing internal path `{ref}`."
             )

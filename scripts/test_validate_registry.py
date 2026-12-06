@@ -49,6 +49,23 @@ class ValidateRegistryLinkTests(unittest.TestCase):
             self.assertIn("escapes skill directory", errors[1])
             self.assertIn("missing internal path", errors[2])
 
+    def test_case_mismatched_links_fail_even_on_case_insensitive_fs(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            skill_dir = Path(temporary_directory) / "sample-skill"
+            (skill_dir / "references").mkdir(parents=True)
+            (skill_dir / "skill.md").write_text("# Skill\n", encoding="utf-8")
+            (skill_dir / "references" / "guide.md").write_text("# Guide\n", encoding="utf-8")
+            doc = skill_dir / "RESOURCES.md"
+            text = "See [SKILL.md](./SKILL.md) and `references/GUIDE.md`.\n"
+            doc.write_text(text, encoding="utf-8")
+
+            errors: list[str] = []
+            validate_skill_links(skill_dir, doc, text, errors)
+
+            self.assertEqual(len(errors), 2)
+            self.assertIn("missing file", errors[0])
+            self.assertIn("missing internal path", errors[1])
+
 
 if __name__ == "__main__":
     unittest.main()

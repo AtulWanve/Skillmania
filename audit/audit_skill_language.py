@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
 """Audit skill registry for prohibited language, em dashes, and AI writing patterns."""
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -48,8 +48,39 @@ META_JARGON = [
     r"process\s+leak",
 ]
 
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"`[^`]+`")
 
-def audit() -> int:
+
+def iter_prose_lines(lines: list[str]) -> list[tuple[int, str]]:
+    """Return 1-based (line_idx, text) pairs outside fenced blocks with inline code stripped."""
+    prose: list[tuple[int, str]] = []
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+
+    for line_idx, line in enumerate(lines, 1):
+        match = FENCE_RE.match(line)
+        if match:
+            token = match.group(1)
+            stripped = line.strip()
+            if not in_fence:
+                in_fence = True
+                fence_char = token[0]
+                fence_len = len(token)
+                continue
+            if stripped.startswith(fence_char * fence_len) and len(stripped) == fence_len:
+                in_fence = False
+                continue
+        if in_fence:
+            continue
+        prose.append((line_idx, INLINE_CODE_RE.sub("", line)))
+
+    return prose
+
+
+def audit(strict: bool = False) -> int:
+    """Scan registry markdown files for style and AI-pattern violations."""
     if not REGISTRY.is_dir():
         print(f"Error: Registry not found at {REGISTRY}")
         return 1
@@ -64,20 +95,21 @@ def audit() -> int:
         "meta_jargon": [],
     }
 
-    md_files = [p for p in REGISTRY.rglob("*.md") if not any(x in p.parts for x in EXCLUDED_SKILLS)]
+    md_files = [
+        p for p in REGISTRY.rglob("*.md") if not any(x in p.parts for x in EXCLUDED_SKILLS)
+    ]
 
     for path in sorted(md_files):
         file_count += 1
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
-        except Exception as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             print(f"Error reading {path}: {exc}")
             continue
 
         rel_path = path.relative_to(ROOT)
 
-        for line_idx, line in enumerate(lines, 1):
-            # 1. Em dash check
+        for line_idx, line in iter_prose_lines(lines):
             if "—" in line:
                 violations_by_category["em_dash"].append({
                     "file": str(rel_path),
@@ -87,7 +119,6 @@ def audit() -> int:
                 violating_files.add(str(rel_path))
                 total_violations += 1
 
-            # 2. Buzzwords check
             for pattern in BUZZWORDS:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -100,7 +131,6 @@ def audit() -> int:
                     violating_files.add(str(rel_path))
                     total_violations += 1
 
-            # 3. Staging check
             for pattern in STAGING_PATTERNS:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -113,7 +143,6 @@ def audit() -> int:
                     violating_files.add(str(rel_path))
                     total_violations += 1
 
-            # 4. Meta-jargon check
             for pattern in META_JARGON:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -125,6 +154,10 @@ def audit() -> int:
                     })
                     violating_files.add(str(rel_path))
                     total_violations += 1
+
+    if file_count == 0:
+        print("Error: Zero markdown files audited in registry/.", file=sys.stderr)
+        return 1
 
     print("=" * 60)
     print("SKILL REGISTRY LANGUAGE AUDIT RESULTS")
@@ -152,8 +185,22 @@ def audit() -> int:
             for f in files:
                 print(f"  - {f}")
 
+    if strict and total_violations > 0:
+        return 1
     return 0
 
 
+def main() -> int:
+    """Parse CLI arguments and run the language audit."""
+    parser = argparse.ArgumentParser(description="Audit registry markdown files for prose tells.")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero when any language violation is detected.",
+    )
+    args = parser.parse_args()
+    return audit(strict=args.strict)
+
+
 if __name__ == "__main__":
-    sys.exit(audit())
+    sys.exit(main())

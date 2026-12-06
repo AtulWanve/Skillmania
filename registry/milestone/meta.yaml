@@ -5,5 +5,7 @@ created: 2026-11-01
 last_audited: 2026-11-06
 targets:
   - claude-code
+  - antigravity
+  - agents-global
 triggers: "milestone, acceptance criteria, scope restrictions, issue template, pr template, task specification"
 notes: "Enforces milestone execution contracts and clean repo hygiene across projects"

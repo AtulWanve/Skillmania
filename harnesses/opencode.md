@@ -37,7 +37,7 @@ Located at `~/.config/opencode/opencode.json`. Contains:
 | Slash commands | /skill-name | No native support |
 | Auto-triggers | Keyword matching | No equivalent |
 | Reference files | references/ subfolder | Inline in AGENTS.md or separate .md files |
-| Hooks | settings.json hooks | No equivalent |
+| Hooks | settings.json hooks | In-process JS/TS plugins (`opencode.json` `plugin` array or `.opencode/plugins/*.ts`); no shell hooks |
 
 ## Deploy Paths
 
@@ -76,7 +76,7 @@ For skills that define subagent behavior, add an entry to the `"agent"` key in o
 ## Limitations
 - No global skill persistence across projects (must deploy per-project)
 - No automatic trigger system (user must manually reference instructions)
-- No native hooks or event system
+- No shell-command `settings.json` hooks (uses in-process JS/TS plugins via `opencode.json` or `.opencode/plugins/*.ts`, exposing `session.created`, `tool.execute.before`, `tool.execute.after`, and `experimental.chat.system.transform`; note `experimental.chat.system.transform` can drop mutations, so use `chat.message` as a fallback)
 - Adding a new "skill" requires editing AGENTS.md or creating new .md files manually
 
 ## Workaround: Shared Instructions

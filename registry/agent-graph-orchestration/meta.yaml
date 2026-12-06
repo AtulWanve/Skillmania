@@ -1,8 +1,9 @@
 name: agent-graph-orchestration
-description: "LangGraph multi-agent architecture and scaffolding templates (reference archive)."
-status: archived
+description: "Build LangGraph multi-agent systems with shared state, specialized nodes, conditional routing, and parallel execution."
+status: active
 created: 2026-06-30
-last_audited: 2026-11-02
-targets: []
-triggers: "manual"
-notes: "Archived reference in Skillmania registry; not deployed to global skills to prevent trigger collision."
+last_audited: 2026-11-24
+targets:
+  - agents-global
+triggers: "LangGraph, agent graphs, multi-agent systems, agent orchestration, supervisor agents"
+notes: "Enabled for global .agents at user request; provider trigger behavior may overlap with other orchestration skills."

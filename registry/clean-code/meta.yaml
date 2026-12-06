@@ -5,5 +5,7 @@ created: 2026-10-31
 last_audited: 2026-10-31
 targets:
   - claude-code
+  - antigravity
+  - agents-global
 triggers: "manual, /clean-code, clean code, make it work make it right, reduced principles"
 notes: "Disciplined software development principles covering First Make it Work, Then Make it Right, and Follow Practice."

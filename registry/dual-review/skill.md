@@ -17,7 +17,7 @@ Evaluate the diff against the original requirement or task intent:
 ## Perspective 2: Code Quality & Maintainability
 
 Evaluate the diff against clean code principles and repository rules:
-- **Project Rule Compliance**: Does the diff follow `CLAUDE.md`, folder `CONTEXT.md`, and naming patterns?
+- **Project Rule Compliance**: Does the diff follow `CLAUDE.md`, `AGENTS.md`, folder `CONTEXT.md`, and naming patterns?
 - **Code Smells (Refactoring Checklist)**:
   - Long methods / functions doing more than one job.
   - Duplicated logic or boilerplate that standard libraries already solve.

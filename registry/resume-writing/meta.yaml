@@ -5,5 +5,7 @@ created: unknown
 last_audited: 2026-10-26
 targets:
   - claude-code
+  - antigravity
+  - agents-global
 triggers: "manual"
 notes: "Imported from Claude Code global skills"

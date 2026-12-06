@@ -38,7 +38,7 @@ Before executing any stage:
    - If present, load relevant state during the Context Loading stage.
    - If missing or uninitialized, create minimal scaffolding based on templates in `templates/` (`memory-template.md`, `task-entry-template.md`, `review-template.md`) or operate with localized fallbacks while notifying the user.
 3. **Inspect Context Architecture & Onboard Hook**:
-   - Check if the workspace contains `CONTEXT.md` files or directory maps in `CLAUDE.md`.
+   - Check if the workspace contains `CONTEXT.md` files or directory maps in `CLAUDE.md` and `AGENTS.md`.
    - If missing in an existing project, advise running `/onboard` or invoke the `onboard` companion skill to sample index files and generate folder-level context contracts (`Inputs`, `Process`, `Outputs`). See `standards/skills.md`.
 
 ---
@@ -72,9 +72,10 @@ Knowledge Sync & Task History
 ### Stage 1: Task Classification
 - **Reference**: `runtime/task-classifier.md`
 - **Actions**:
-  - Classify task type: `feature`, `bugfix`, `refactor`, `optimization`, `docs`, or `chore`.
-  - Assess complexity: `trivial` (1-5 lines, single file), `small` (<50 lines, 1-2 files), `medium` (<200 lines, 3-5 files), `large` (>200 lines or cross-cutting), or `critical` (core infrastructure, security, schema).
-  - Determine risk level and blast radius across the codebase.
+  - Classify task type: `feature`, `fix`, `refactor`, `docs`, `test`, `config`, or `other`.
+  - Assess complexity using the canonical classifier scale: `low` (1-50 lines, 1-2 files), `medium` (<200 lines, 3-5 files), or `high` (>200 lines, cross-cutting, or critical infrastructure/security/schema).
+  - Set `reviewRequired: true` for task execution runs (AI Review runs after Static Validation passes, and is skipped only on failed validation passes that loop back to Execution).
+  - Determine risk level (`low`, `medium`, or `high`) and blast radius across the codebase.
 
 ### Stage 2: Graph Retrieval
 - **Reference**: `runtime/graph-retriever.md`
@@ -103,6 +104,7 @@ Knowledge Sync & Task History
 - **Actions**:
   - Execute surgical code modifications using native editing tools.
   - Touch only lines and files necessary for the task (no unsolicited refactoring or stylistic reformatting).
+  - If required context, permissions, or inputs are missing or an unresolvable blocker stops progress, halt execution and report the exact gap to the user.
   - Comply with all applicable rules in `standards/`.
 
 ### Stage 6: Static Validation (with Test Audit Hook)
@@ -166,7 +168,7 @@ Knowledge Sync & Task History
     - Append concise changelog line to `tasks/changelog.md`.
     - Update `cache/recent-files.md` and `cache/recent-review.md`.
   - **Folder Anti-Drift**:
-    - If execution introduced a brand-new source directory, generate a `CONTEXT.md` adhering to the `/onboard` standard (`Inputs`, `Process`, `Outputs`) in the same turn before completing.
+    - If execution introduced a brand-new source directory, generate a `CONTEXT.md` adhering to the `/onboard` standard (`Inputs`, `Process`, `Outputs`) and update the directory map in both `CLAUDE.md` and `AGENTS.md` (keeping them exact copies) in the same turn before completing.
 
 ---
 
@@ -176,7 +178,7 @@ When invoked with `audit`, Project Brain assesses the overall health and complia
 
 1. **System & Structure Audit**:
    - Verify required directories exist (`memory/`, `graph/`, `tasks/`, `standards/` or references).
-   - Check that CONTEXT.md or CLAUDE.md accurately reflects project structure.
+   - Check that `CONTEXT.md`, `CLAUDE.md`, and `AGENTS.md` accurately reflect project structure and remain in sync.
 
 2. **Memory Layer Audit**:
    - Inspect files in `memory/` (overview, architecture, backend, frontend, database, etc.).

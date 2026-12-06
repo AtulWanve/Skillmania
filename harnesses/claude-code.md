@@ -11,6 +11,7 @@ Claude Code is Anthropic's CLI-based AI coding assistant. It has a native skill 
   SKILL.md              # Required: main skill file
   references/           # Optional: supporting documents
     *.md                 # Loaded into context alongside SKILL.md
+  scripts/              # Optional: executable helpers; invoked through available tools
 ```
 
 ### SKILL.md Structure
@@ -34,6 +35,8 @@ Files in `references/` are loaded into the model's context alongside the main SK
 - Large lookup tables or checklists
 - Domain-specific documentation
 - Code templates or patterns
+
+Files in `scripts/` are copied with the skill but are not loaded as instructions. The skill may invoke a helper only when the required local execution tool is available and the helper's behavior is within the user's request.
 
 ## Deploy Paths
 
@@ -60,4 +63,5 @@ Not skills, but relevant: Claude Code supports hooks in `settings.json` that exe
 When deploying a canonical skill from the Skillmania registry:
 1. Rename `skill.md` to `SKILL.md` (uppercase)
 2. Copy `references/` as-is (preserving relative paths)
-3. Deploy to `~/.claude/skills/{skill-name}/` for global, or `{project}/.claude/skills/{skill-name}/` for project-level
+3. Copy `scripts/` as-is when present
+4. Deploy to `~/.claude/skills/{skill-name}/` for global, or `{project}/.claude/skills/{skill-name}/` for project-level

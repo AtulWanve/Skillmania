@@ -10,6 +10,7 @@ Interview the user relentlessly until you reach a shared understanding. Map the 
 ## The Process
 
 1. **Map the Frontier**: 
+   - Match question depth to the size of the change: keep small utilities brief and focused; cover data models, interfaces, failure modes, and boundaries for larger systems.
    - Identify every decision whose prerequisites are already settled.
    - Separate **facts** from **decisions**: if an answer is in the codebase, search and read it yourself with native tools. Do not ask the user for facts the code already records.
    - If an answer is a product choice, edge case, tradeoff, or business logic, it is a **decision** for the user.
@@ -24,4 +25,5 @@ Interview the user relentlessly until you reach a shared understanding. Map the 
    - Repeat until the frontier is empty.
 
 4. **Exit Condition**:
-   - When all branches are resolved, output a concise 1-paragraph summary of the agreed spec and ask for confirmation before writing any code.
+   - When all branches are resolved, output a concise 1-paragraph summary of the agreed spec (including explicit non-goals) and ask for confirmation before writing any code.
+   - If the user asks to stop early, list any unresolved critical or blocking branches alongside the summary before asking for confirmation.

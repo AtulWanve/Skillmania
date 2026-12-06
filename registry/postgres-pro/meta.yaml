@@ -5,5 +5,7 @@ created: unknown
 last_audited: 2026-10-26
 targets:
   - claude-code
+  - antigravity
+  - agents-global
 triggers: "PostgreSQL, Postgres, EXPLAIN ANALYZE, pg_stat, JSONB, streaming replication, logical replication, VACUUM, PostGIS, pgvector"
 notes: "Imported from Claude Code global skills"
